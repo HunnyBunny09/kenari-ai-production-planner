@@ -8,7 +8,7 @@ Capstone 3 project · built on a factory simulator for *Kenari Electronics Sdn B
 
 ---
 
-## The problem, in plain words
+## The problem
 
 Kenari makes electronic products (circuit boards, controllers, power supplies, meters) on **6 work stations**, using
 **35 kinds of parts** bought from a local supplier (fast, 3 days) or an overseas supplier (slow, 7-15 days).

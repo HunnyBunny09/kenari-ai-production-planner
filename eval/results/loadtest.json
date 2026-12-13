@@ -1,0 +1,36 @@
+{
+ "viewers": 20,
+ "seconds": 20,
+ "events": 10,
+ "requests": 720,
+ "ok_pct": 100.0,
+ "codes": {
+  "200": 720
+ },
+ "read_latency_ms": {
+  "p50": 294.6,
+  "p95": 768.9
+ },
+ "service_metrics": {
+  "replans": 11,
+  "replan_p50_s": 1.34,
+  "replan_p95_s": 1.6,
+  "replan_max_s": 1.596,
+  "target_s": 10,
+  "fallbacks": 0,
+  "errors": 0,
+  "coalesced": 19,
+  "queue_len": 0,
+  "rejected_full": 0,
+  "submits": 0,
+  "llm": {
+   "calls": 0,
+   "failures": 0,
+   "cost_usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0
+  },
+  "llm_enabled": false,
+  "uptime_s": 27
+ }
+}

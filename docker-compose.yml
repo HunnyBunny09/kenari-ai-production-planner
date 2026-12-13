@@ -1,0 +1,34 @@
+services:
+  factory:
+    build: .
+    ports:
+      - "8090:8090"
+    environment:
+      SCENARIO: /srv/scenarios/practice1.json
+      ALLOW_RESET: "1"
+      MODE: "manual"        # manual | auto
+      DAY_SECONDS: "1800"   # used when MODE=auto
+
+  planner:                  # planning service: AI parser + engine + API (needs .env with OPENAI_API_KEY and PLANNER_API_KEYS)
+    build:
+      context: .
+      dockerfile: Dockerfile.planner
+    env_file: .env
+    environment:
+      SIM_URL: http://factory:8090
+    ports:
+      - "8100:8100"
+    depends_on:
+      - factory
+
+  dashboard:                # Streamlit planner screens
+    build:
+      context: .
+      dockerfile: Dockerfile.planner
+    command: ["python", "-m", "streamlit", "run", "planner/dashboard/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    environment:
+      PLANNER_SERVICE_URL: http://planner:8100
+    ports:
+      - "8501:8501"
+    depends_on:
+      - planner

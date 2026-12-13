@@ -1,0 +1,338 @@
+{
+ "scenario": "custom_ecn",
+ "n": 20,
+ "items": [
+  {
+   "event_id": "C905",
+   "announce_day": 4,
+   "date": "Thu 10 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "Email",
+   "text": "Teguh Power Systems asks to pull in O0004 (PS510) from Day 12 to Day 9. Same qty.",
+   "expected": {
+    "type": "change_order",
+    "order_id": "O0004",
+    "cancel": false,
+    "new_due": 9
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E051",
+   "announce_day": 5,
+   "date": "Fri 11 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "Pacific Asia Components: due to port congestion in Port Klang, all shipments scheduled to arrive Day 6 (Mon 14 Dec) to Day 10 (Fri 18 Dec) are delayed by about 3 working days.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "PACIFIC-ASIA",
+    "arrival_from_day": 6,
+    "arrival_to_day": 10,
+    "delay_days": 3
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C904",
+   "announce_day": 5,
+   "date": "Fri 11 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "Email",
+   "text": "Orion Appliance cancelled O0002 (PS510), project on hold. Please stop production.",
+   "expected": {
+    "type": "change_order",
+    "order_id": "O0002",
+    "cancel": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E042",
+   "announce_day": 6,
+   "date": "Mon 14 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "Sales: Orion Appliance Sdn Bhd very angry, line down. 590 PS510 must ship Day 8 (Wed 16 Dec). O0062 created, priority HIGH.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0062",
+    "product": "PS510",
+    "qty": 590,
+    "due_day": 8,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E045",
+   "announce_day": 6,
+   "date": "Mon 14 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "Email",
+   "text": "Teguh Power Systems reduce O0008 (SM900) from 470 to 280 pcs. Same due date.",
+   "expected": {
+    "type": "change_order",
+    "order_id": "O0008",
+    "cancel": false,
+    "new_qty": 280
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E046",
+   "announce_day": 6,
+   "date": "Mon 14 Dec 2026",
+   "sender": "Maintenance",
+   "channel": "MES alert",
+   "text": "S2 reflow oven: heater zone 3 fault overnight. Technician thinks about 2 days, waiting for spare part from supplier. Will update. Oven is DOWN.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S2",
+    "start_day": 6,
+    "end_day": 8,
+    "loss_min_by_day": {
+     "6": 480,
+     "7": 480,
+     "8": 240
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E043",
+   "announce_day": 7,
+   "date": "Tue 15 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "URGENT from Teguh Power Systems: need 360 pcs LED driver (LD200) by Day 10 (Fri 18 Dec). Order O0063 keyed in. Boleh squeeze in? Penalty is heavy if late.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0063",
+    "product": "LD200",
+    "qty": 360,
+    "due_day": 10,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C902",
+   "announce_day": 7,
+   "date": "Tue 15 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-052: SB100 drops the separate IC-SENS, sensor function moves into IC-MCU2 (1 per board). From Day 14 (Thu 24 Dec 2026). Do not order more IC-SENS.",
+   "expected": {
+    "type": "bom_change",
+    "product": "SB100",
+    "effective_day": 14,
+    "remove_material": "IC-SENS",
+    "add_material": "IC-MCU2",
+    "add_qty": 1
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E049",
+   "announce_day": 8,
+   "date": "Wed 16 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-041: for GW300, replace IC-WIFI with IC-WIFI2 (supplier EOL). Effective production Day 14 (Thu 24 Dec). Use up old IC-WIFI stock before then. IC-WIFI2 lead time is long, order early.",
+   "expected": {
+    "type": "bom_change",
+    "product": "GW300",
+    "effective_day": 14,
+    "remove_material": "IC-WIFI",
+    "add_material": "IC-WIFI2",
+    "add_qty": 1
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E055",
+   "announce_day": 8,
+   "date": "Wed 16 Dec 2026",
+   "sender": "Test supervisor",
+   "channel": "WhatsApp",
+   "text": "Test: GW300 FCT yield dropping to about 92% due to a firmware issue. Expect 3 days (Day 8-10).",
+   "expected": {
+    "type": "yield_drop",
+    "station": "S5",
+    "product": "GW300",
+    "scrap_rate": 0.08,
+    "start_day": 8,
+    "end_day": 10
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C903",
+   "announce_day": 8,
+   "date": "Wed 16 Dec 2026",
+   "sender": "QA",
+   "channel": "Email",
+   "text": "QA reject: PCB-E lot has solder mask defects, pulling 300 pcs out of stock today.",
+   "expected": {
+    "type": "quality_hold",
+    "material": "PCB-E",
+    "qty": 300,
+    "day": 8
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E053",
+   "announce_day": 9,
+   "date": "Thu 17 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "KL Trade: our delivery truck broke down, deliveries for Day 9-12 pushed 2 days.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "KLTRADE",
+    "arrival_from_day": 9,
+    "arrival_to_day": 12,
+    "delay_days": 2
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C901",
+   "announce_day": 9,
+   "date": "Thu 17 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-050: PS510 now uses 2 pcs CONN-A per unit instead of 1 (vibration fix). Effective production Day 15 (Fri 25 Dec 2026).",
+   "expected": {
+    "type": "bom_change",
+    "product": "PS510",
+    "effective_day": 15,
+    "remove_material": "CONN-A",
+    "add_material": "CONN-A",
+    "add_qty": 2
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E050",
+   "announce_day": 10,
+   "date": "Fri 18 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-042: MC310 now needs 3 x IC-PWR per unit (was 2) after thermal test, from Day 12 (Tue 22 Dec) onwards.",
+   "expected": {
+    "type": "bom_change",
+    "product": "MC310",
+    "effective_day": 12,
+    "remove_material": "IC-PWR",
+    "add_material": "IC-PWR",
+    "add_qty": 3
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E054",
+   "announce_day": 10,
+   "date": "Fri 18 Dec 2026",
+   "sender": "QA",
+   "channel": "Email",
+   "text": "QA: incoming lot of IC-MCU2 failed inspection, 400 pcs quarantined from stock today. Supplier to replace.",
+   "expected": {
+    "type": "quality_hold",
+    "material": "IC-MCU2",
+    "qty": 400,
+    "day": 10
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C906",
+   "announce_day": 10,
+   "date": "Fri 18 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "Pacific Asia: typhoon closed Kaohsiung port. All containers arriving Day 11 onwards are about 4 working days late.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "PACIFIC-ASIA",
+    "arrival_from_day": 11,
+    "arrival_to_day": 25,
+    "delay_days": 4
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E047",
+   "announce_day": 12,
+   "date": "Tue 22 Dec 2026",
+   "sender": "Test supervisor",
+   "channel": "WhatsApp",
+   "text": "FYI yesterday ~2pm FCT tester #2 went offline, we lost around 6 hours of test capacity. Already fixed this morning.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S5",
+    "start_day": 11,
+    "end_day": 11,
+    "loss_min_by_day": {
+     "11": 360
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E052",
+   "announce_day": 13,
+   "date": "Wed 23 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "Pacific Asia: vessel omission, containers arriving between Day 14-20 slip roughly a week (5 working days). Sorry for the inconvenience.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "PACIFIC-ASIA",
+    "arrival_from_day": 14,
+    "arrival_to_day": 20,
+    "delay_days": 5
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E048",
+   "announce_day": 15,
+   "date": "Fri 25 Dec 2026",
+   "sender": "Maintenance",
+   "channel": "Email",
+   "text": "Wave solder pump running weak, only half capacity for the next 3 days until the new pump arrives (maybe).",
+   "expected": {
+    "type": "breakdown",
+    "station": "S4",
+    "start_day": 15,
+    "end_day": 17,
+    "loss_min_by_day": {
+     "15": 240,
+     "16": 240,
+     "17": 240
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E044",
+   "announce_day": 17,
+   "date": "Tue 29 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "Sales: Aurora Metering Sdn Bhd very angry, line down. 430 SB100 must ship Day 19 (Thu 31 Dec). O0064 created, priority HIGH.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0064",
+    "product": "SB100",
+    "qty": 430,
+    "due_day": 19,
+    "rush": true
+   },
+   "hostile": false
+  }
+ ]
+}

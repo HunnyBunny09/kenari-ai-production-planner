@@ -1,0 +1,71 @@
+{
+ "model": "gpt-6-luna",
+ "price_usd_per_1M": {
+  "input": 0.1,
+  "output": 0.5
+ },
+ "per_call": {
+  "parse": {
+   "tokens_in": 1994,
+   "tokens_out": 376,
+   "usd": 0.0003872077844311377,
+   "source": "measured (167 calls)"
+  },
+  "explain": {
+   "tokens_in": 2188,
+   "tokens_out": 608,
+   "usd": 0.0005226057692307692,
+   "source": "measured (156 calls)"
+  }
+ },
+ "assumptions": {
+  "messages_per_day": 0.82,
+  "replans_per_day": 3.0,
+  "working_days_month": 22,
+  "usd_to_myr": 4.2,
+  "note": "LLM calls scale with messages and re-plans, NOT with the number of planners viewing (views read the cached plan). Parse results are cached, so a message is paid once."
+ },
+ "per_day_usd": 0.00189,
+ "per_scenario_25d_usd": 0.0471,
+ "per_month_usd": 0.0415,
+ "per_month_10x_volume_usd": 0.415,
+ "per_month_myr": 0.174,
+ "same_load_other_models": {
+  "gpt-4o-mini": {
+   "per_day_usd": 0.00251,
+   "per_month_usd": 0.0552
+  },
+  "gpt-4.1-mini": {
+   "per_day_usd": 0.00669,
+   "per_month_usd": 0.1472
+  },
+  "gpt-4.1-nano": {
+   "per_day_usd": 0.00167,
+   "per_month_usd": 0.0368
+  },
+  "gpt-5-mini": {
+   "per_day_usd": 0.00631,
+   "per_month_usd": 0.1389
+  },
+  "gpt-5-nano": {
+   "per_day_usd": 0.00126,
+   "per_month_usd": 0.0278
+  },
+  "gpt-4o": {
+   "per_day_usd": 0.04182,
+   "per_month_usd": 0.9201
+  },
+  "gpt-4.1": {
+   "per_day_usd": 0.03346,
+   "per_month_usd": 0.736
+  },
+  "gpt-6-luna": {
+   "per_day_usd": 0.00189,
+   "per_month_usd": 0.0415
+  },
+  "gpt-6-sol": {
+   "per_day_usd": 0.03772,
+   "per_month_usd": 0.8299
+  }
+ }
+}

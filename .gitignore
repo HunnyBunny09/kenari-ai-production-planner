@@ -1,0 +1,14 @@
+# secrets - never commit
+.env
+*.env.local
+.streamlit/secrets.toml
+# python / tools
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# local LLM cache (re-creatable); traces ARE kept as evaluation evidence (no secrets inside)
+eval/cache/
+# live service memory (re-created at run time)
+eval/state/

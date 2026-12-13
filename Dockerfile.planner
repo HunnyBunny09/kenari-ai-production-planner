@@ -1,0 +1,13 @@
+# Image for the planning service and the dashboard (the simulator keeps its own Dockerfile).
+FROM python:3.12-slim
+WORKDIR /srv
+COPY requirements-planner.txt .
+RUN pip install --no-cache-dir -r requirements-planner.txt
+COPY app/ app/
+COPY planner/ planner/
+COPY scenarios/ scenarios/
+COPY history/ history/
+COPY eval/ eval/
+# secrets come from env_file at run time, never baked into the image (.dockerignore excludes .env)
+EXPOSE 8100 8501
+CMD ["python", "-m", "uvicorn", "planner.service.app:app", "--host", "0.0.0.0", "--port", "8100"]

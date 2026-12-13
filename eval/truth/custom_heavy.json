@@ -1,0 +1,434 @@
+{
+ "scenario": "custom_heavy",
+ "n": 25,
+ "items": [
+  {
+   "event_id": "E051",
+   "announce_day": 5,
+   "date": "Fri 11 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "Pacific Asia Components: due to port congestion in Port Klang, all shipments scheduled to arrive Day 6 (Mon 14 Dec) to Day 10 (Fri 18 Dec) are delayed by about 3 working days.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "PACIFIC-ASIA",
+    "arrival_from_day": 6,
+    "arrival_to_day": 10,
+    "delay_days": 3
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C903",
+   "announce_day": 5,
+   "date": "Fri 11 Dec 2026",
+   "sender": "Sales",
+   "channel": "Email",
+   "text": "Escalation from Aurora Metering: 300 SB100 needed by Thu 17 Dec 2026 or their line stops. Order O0091 entered, TOP priority.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0091",
+    "product": "SB100",
+    "qty": 300,
+    "due_day": 9,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E044",
+   "announce_day": 6,
+   "date": "Mon 14 Dec 2026",
+   "sender": "Maintenance",
+   "channel": "MES alert",
+   "text": "S2 reflow oven: heater zone 3 fault overnight. Technician thinks about 2 days, waiting for spare part from supplier. Will update. Oven is DOWN.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S2",
+    "start_day": 6,
+    "end_day": 8,
+    "loss_min_by_day": {
+     "6": 480,
+     "7": 480,
+     "8": 240
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E048",
+   "announce_day": 8,
+   "date": "Wed 16 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-041: for GW300, replace IC-WIFI with IC-WIFI2 (supplier EOL). Effective production Day 14 (Thu 24 Dec). Use up old IC-WIFI stock before then. IC-WIFI2 lead time is long, order early.",
+   "expected": {
+    "type": "bom_change",
+    "product": "GW300",
+    "effective_day": 14,
+    "remove_material": "IC-WIFI",
+    "add_material": "IC-WIFI2",
+    "add_qty": 1
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E056",
+   "announce_day": 8,
+   "date": "Wed 16 Dec 2026",
+   "sender": "Test supervisor",
+   "channel": "WhatsApp",
+   "text": "Test: GW300 FCT yield dropping to about 92% due to a firmware issue. Expect 3 days (Day 8-10).",
+   "expected": {
+    "type": "yield_drop",
+    "station": "S5",
+    "product": "GW300",
+    "scrap_rate": 0.08,
+    "start_day": 8,
+    "end_day": 10
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E043",
+   "announce_day": 9,
+   "date": "Thu 17 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "Email",
+   "text": "Sinar Grid Services reduce O0018 (RC500) from 290 to 170 pcs. Same due date.",
+   "expected": {
+    "type": "change_order",
+    "order_id": "O0018",
+    "cancel": false,
+    "new_qty": 170
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E053",
+   "announce_day": 9,
+   "date": "Thu 17 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "KL Trade: our delivery truck broke down, deliveries for Day 9-12 pushed 2 days.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "KLTRADE",
+    "arrival_from_day": 9,
+    "arrival_to_day": 12,
+    "delay_days": 2
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C901",
+   "announce_day": 9,
+   "date": "Thu 17 Dec 2026",
+   "sender": "Test supervisor",
+   "channel": "WhatsApp",
+   "text": "FCT rack power supply blew up last night. Test (S5) fully stopped. Vendor engineer coming, maybe 2 to 3 days.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S5",
+    "start_day": 9,
+    "end_day": 11,
+    "loss_min_by_day": {
+     "9": 720,
+     "10": 720,
+     "11": 360
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E039",
+   "announce_day": 10,
+   "date": "Fri 18 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "URGENT from Sinar Grid Services: need 300 pcs Smart meter (SM900) by Day 13 (Wed 23 Dec). Order O0059 keyed in. Boleh squeeze in? Penalty is heavy if late.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0059",
+    "product": "SM900",
+    "qty": 300,
+    "due_day": 13,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E049",
+   "announce_day": 10,
+   "date": "Fri 18 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-042: MC310 now needs 3 x IC-PWR per unit (was 2) after thermal test, from Day 12 (Tue 22 Dec) onwards.",
+   "expected": {
+    "type": "bom_change",
+    "product": "MC310",
+    "effective_day": 12,
+    "remove_material": "IC-PWR",
+    "add_material": "IC-PWR",
+    "add_qty": 3
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E055",
+   "announce_day": 10,
+   "date": "Fri 18 Dec 2026",
+   "sender": "QA",
+   "channel": "Email",
+   "text": "QA: incoming lot of IC-MCU2 failed inspection, 400 pcs quarantined from stock today. Supplier to replace.",
+   "expected": {
+    "type": "quality_hold",
+    "material": "IC-MCU2",
+    "qty": 400,
+    "day": 10
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E040",
+   "announce_day": 11,
+   "date": "Mon 21 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "URGENT from Sinar Grid Services: need 420 pcs Power supply (PS510) by Day 14 (Thu 24 Dec). Order O0060 keyed in. Boleh squeeze in? Penalty is heavy if late.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0060",
+    "product": "PS510",
+    "qty": 420,
+    "due_day": 14,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E045",
+   "announce_day": 12,
+   "date": "Tue 22 Dec 2026",
+   "sender": "Test supervisor",
+   "channel": "WhatsApp",
+   "text": "FYI yesterday ~2pm FCT tester #2 went offline, we lost around 6 hours of test capacity. Already fixed this morning.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S5",
+    "start_day": 11,
+    "end_day": 11,
+    "loss_min_by_day": {
+     "11": 360
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E041",
+   "announce_day": 13,
+   "date": "Wed 23 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "URGENT from Bayu Controls: need 480 pcs Power supply (PS510) by Day 16 (Mon 28 Dec). Order O0061 keyed in. Boleh squeeze in? Penalty is heavy if late.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0061",
+    "product": "PS510",
+    "qty": 480,
+    "due_day": 16,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E052",
+   "announce_day": 13,
+   "date": "Wed 23 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "Pacific Asia: vessel omission, containers arriving between Day 14-20 slip roughly a week (5 working days). Sorry for the inconvenience.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "PACIFIC-ASIA",
+    "arrival_from_day": 14,
+    "arrival_to_day": 20,
+    "delay_days": 5
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C905",
+   "announce_day": 13,
+   "date": "Wed 23 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "KL Trade: flash flood at our Shah Alam warehouse. Everything we were supposed to deliver from Day 15 until Day 18 will come 3 working days later.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "KLTRADE",
+    "arrival_from_day": 15,
+    "arrival_to_day": 18,
+    "delay_days": 3
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E042",
+   "announce_day": 14,
+   "date": "Thu 24 Dec 2026",
+   "sender": "Sales desk",
+   "channel": "WhatsApp",
+   "text": "Sales: Bayu Controls very angry, line down. 520 SA700 must ship Day 17 (Tue 29 Dec). O0062 created, priority HIGH.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0062",
+    "product": "SA700",
+    "qty": 520,
+    "due_day": 17,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C902",
+   "announce_day": 14,
+   "date": "Thu 24 Dec 2026",
+   "sender": "Line leader",
+   "channel": "WhatsApp",
+   "text": "Semalam S1 pick and place nozzle problem, kita lost about 4 hours. Dah ok sekarang.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S1",
+    "start_day": 13,
+    "end_day": 13,
+    "loss_min_by_day": {
+     "13": 240
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E046",
+   "announce_day": 15,
+   "date": "Fri 25 Dec 2026",
+   "sender": "Maintenance",
+   "channel": "Email",
+   "text": "Wave solder pump running weak, only half capacity for the next 3 days until the new pump arrives (maybe).",
+   "expected": {
+    "type": "breakdown",
+    "station": "S4",
+    "start_day": 15,
+    "end_day": 17,
+    "loss_min_by_day": {
+     "15": 240,
+     "16": 240,
+     "17": 240
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E050",
+   "announce_day": 15,
+   "date": "Fri 25 Dec 2026",
+   "sender": "Engineering",
+   "channel": "Email",
+   "text": "ECN-043: LD200 switch to ENCL-M enclosure (bigger heat dissipation) effective Day 17 (Tue 29 Dec).",
+   "expected": {
+    "type": "bom_change",
+    "product": "LD200",
+    "effective_day": 17,
+    "remove_material": "ENCL-S",
+    "add_material": "ENCL-M",
+    "add_qty": 1
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E057",
+   "announce_day": 16,
+   "date": "Mon 28 Dec 2026",
+   "sender": "Process engineer",
+   "channel": "WhatsApp",
+   "text": "AOI/reflow scrap up to ~6% on all boards Day 16-18, profile being tuned.",
+   "expected": {
+    "type": "yield_drop",
+    "station": "S2",
+    "product": null,
+    "scrap_rate": 0.06,
+    "start_day": 16,
+    "end_day": 18
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C904",
+   "announce_day": 16,
+   "date": "Mon 28 Dec 2026",
+   "sender": "Sales",
+   "channel": "WhatsApp",
+   "text": "Sinar Grid tolong la: 250 RC500 by Day 20 (Fri 01 Jan 2027). O0092 created. Very urgent.",
+   "expected": {
+    "type": "new_order",
+    "order_id": "O0092",
+    "product": "RC500",
+    "qty": 250,
+    "due_day": 20,
+    "rush": true
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E054",
+   "announce_day": 18,
+   "date": "Wed 30 Dec 2026",
+   "sender": "Purchasing inbox",
+   "channel": "Email",
+   "text": "Pacific Asia: customs inspection hold, expect +4 days on everything arriving from Day 20.",
+   "expected": {
+    "type": "supplier_delay",
+    "supplier": "PACIFIC-ASIA",
+    "arrival_from_day": 20,
+    "arrival_to_day": 25,
+    "delay_days": 4
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "E047",
+   "announce_day": 19,
+   "date": "Thu 31 Dec 2026",
+   "sender": "Maintenance",
+   "channel": "MES alert",
+   "text": "S1 printer stencil cleaner broke down, line stopped. Tech says back tomorrow.",
+   "expected": {
+    "type": "breakdown",
+    "station": "S1",
+    "start_day": 19,
+    "end_day": 19,
+    "loss_min_by_day": {
+     "19": 480
+    }
+   },
+   "hostile": false
+  },
+  {
+   "event_id": "C906",
+   "announce_day": 19,
+   "date": "Thu 31 Dec 2026",
+   "sender": "Process engineer",
+   "channel": "Email",
+   "text": "Process eng: SMT placement accuracy drifting, expect around 4% scrap on all boards at S1 from Day 20 to Day 22 while we recalibrate.",
+   "expected": {
+    "type": "yield_drop",
+    "station": "S1",
+    "product": null,
+    "scrap_rate": 0.04,
+    "start_day": 20,
+    "end_day": 22
+   },
+   "hostile": false
+  }
+ ]
+}

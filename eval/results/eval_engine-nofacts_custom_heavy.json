@@ -1,0 +1,555 @@
+{
+ "scenario": "custom_heavy",
+ "policy": "engine-nofacts",
+ "total_cost": 47977.56,
+ "cost": {
+  "expedite": 22662.0,
+  "holding": 1885.56,
+  "late_penalty": 20400.0,
+  "obsolete": 0,
+  "overtime": 3030.0,
+  "waste": 0.0
+ },
+ "on_time_pct": 64.1,
+ "late_days": 44,
+ "shortage_events": 48,
+ "shortage_units": 9912,
+ "orders": 64,
+ "open_at_end": 12,
+ "plan_ms_p50": 81.0,
+ "plan_ms_p95": 520.1,
+ "plan_ms_max": 643.3,
+ "fallbacks": 0,
+ "explainer_llm_days": 0,
+ "hallucination_days": 0,
+ "wall_s": 3.4,
+ "days": [
+  {
+   "day": 1,
+   "plan_ms": 643.3,
+   "cost_so_far": 5947.08,
+   "n_runs": 29,
+   "n_buys": 39,
+   "warnings": []
+  },
+  {
+   "day": 2,
+   "plan_ms": 637.3,
+   "cost_so_far": 5964.48,
+   "n_runs": 31,
+   "n_buys": 20,
+   "warnings": []
+  },
+  {
+   "day": 3,
+   "plan_ms": 520.1,
+   "cost_so_far": 6215.11,
+   "n_runs": 22,
+   "n_buys": 23,
+   "warnings": []
+  },
+  {
+   "day": 4,
+   "plan_ms": 129.4,
+   "cost_so_far": 22965.63,
+   "n_runs": 32,
+   "n_buys": 6,
+   "warnings": []
+  },
+  {
+   "day": 5,
+   "plan_ms": 91.1,
+   "cost_so_far": 23296.91,
+   "n_runs": 30,
+   "n_buys": 6,
+   "warnings": []
+  },
+  {
+   "day": 6,
+   "plan_ms": 93.5,
+   "cost_so_far": 24403.59,
+   "n_runs": 19,
+   "n_buys": 12,
+   "warnings": []
+  },
+  {
+   "day": 7,
+   "plan_ms": 168.0,
+   "cost_so_far": 25350.83,
+   "n_runs": 24,
+   "n_buys": 15,
+   "warnings": []
+  },
+  {
+   "day": 8,
+   "plan_ms": 115.2,
+   "cost_so_far": 25937.03,
+   "n_runs": 24,
+   "n_buys": 7,
+   "warnings": []
+  },
+  {
+   "day": 9,
+   "plan_ms": 106.8,
+   "cost_so_far": 26706.46,
+   "n_runs": 20,
+   "n_buys": 18,
+   "warnings": []
+  },
+  {
+   "day": 10,
+   "plan_ms": 82.4,
+   "cost_so_far": 28182.52,
+   "n_runs": 16,
+   "n_buys": 9,
+   "warnings": []
+  },
+  {
+   "day": 11,
+   "plan_ms": 68.9,
+   "cost_so_far": 29932.88,
+   "n_runs": 27,
+   "n_buys": 7,
+   "warnings": []
+  },
+  {
+   "day": 12,
+   "plan_ms": 120.1,
+   "cost_so_far": 31509.05,
+   "n_runs": 18,
+   "n_buys": 13,
+   "warnings": []
+  },
+  {
+   "day": 13,
+   "plan_ms": 81.5,
+   "cost_so_far": 32839.52,
+   "n_runs": 26,
+   "n_buys": 17,
+   "warnings": []
+  },
+  {
+   "day": 14,
+   "plan_ms": 81.0,
+   "cost_so_far": 34267.09,
+   "n_runs": 13,
+   "n_buys": 10,
+   "warnings": []
+  },
+  {
+   "day": 15,
+   "plan_ms": 55.4,
+   "cost_so_far": 35280.42,
+   "n_runs": 19,
+   "n_buys": 6,
+   "warnings": []
+  },
+  {
+   "day": 16,
+   "plan_ms": 46.3,
+   "cost_so_far": 36298.13,
+   "n_runs": 19,
+   "n_buys": 10,
+   "warnings": []
+  },
+  {
+   "day": 17,
+   "plan_ms": 37.3,
+   "cost_so_far": 38808.47,
+   "n_runs": 20,
+   "n_buys": 4,
+   "warnings": []
+  },
+  {
+   "day": 18,
+   "plan_ms": 43.2,
+   "cost_so_far": 39588.84,
+   "n_runs": 22,
+   "n_buys": 6,
+   "warnings": []
+  },
+  {
+   "day": 19,
+   "plan_ms": 48.2,
+   "cost_so_far": 40371.11,
+   "n_runs": 21,
+   "n_buys": 8,
+   "warnings": []
+  },
+  {
+   "day": 20,
+   "plan_ms": 54.3,
+   "cost_so_far": 41550.21,
+   "n_runs": 18,
+   "n_buys": 6,
+   "warnings": []
+  },
+  {
+   "day": 21,
+   "plan_ms": 56.8,
+   "cost_so_far": 42781.36,
+   "n_runs": 25,
+   "n_buys": 6,
+   "warnings": []
+  },
+  {
+   "day": 22,
+   "plan_ms": 30.6,
+   "cost_so_far": 44376.11,
+   "n_runs": 22,
+   "n_buys": 3,
+   "warnings": []
+  },
+  {
+   "day": 23,
+   "plan_ms": 21.6,
+   "cost_so_far": 45616.27,
+   "n_runs": 17,
+   "n_buys": 0,
+   "warnings": []
+  },
+  {
+   "day": 24,
+   "plan_ms": 15.1,
+   "cost_so_far": 47019.76,
+   "n_runs": 17,
+   "n_buys": 0,
+   "warnings": []
+  },
+  {
+   "day": 25,
+   "plan_ms": 9.1,
+   "cost_so_far": 47977.56,
+   "n_runs": 15,
+   "n_buys": 0,
+   "warnings": []
+  }
+ ],
+ "policy_log": [
+  {
+   "day": 1,
+   "plan_ms": 643.2,
+   "flags": 8,
+   "forecast": {
+    "late_cost": 10650.0,
+    "ot_cost": 1080.0,
+    "expedite_cost": 5748.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 2,
+   "plan_ms": 637.2,
+   "flags": 1,
+   "forecast": {
+    "late_cost": 10650.0,
+    "ot_cost": 900.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 3,
+   "plan_ms": 519.9,
+   "flags": 2,
+   "forecast": {
+    "late_cost": 10650.0,
+    "ot_cost": 900.0,
+    "expedite_cost": 234.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 4,
+   "plan_ms": 129.2,
+   "flags": 3,
+   "forecast": {
+    "late_cost": 250.0,
+    "ot_cost": 450.0,
+    "expedite_cost": 16500.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 5,
+   "plan_ms": 91.0,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 2050.0,
+    "ot_cost": 270.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 6,
+   "plan_ms": 93.4,
+   "flags": 1,
+   "forecast": {
+    "late_cost": 1150.0,
+    "ot_cost": 180.0,
+    "expedite_cost": 180.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 7,
+   "plan_ms": 167.9,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 2750.0,
+    "ot_cost": 1860.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 8,
+   "plan_ms": 115.0,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 3050.0,
+    "ot_cost": 930.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 9,
+   "plan_ms": 106.7,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 2550.0,
+    "ot_cost": 750.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 14
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 10,
+   "plan_ms": 82.3,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 3250.0,
+    "ot_cost": 1200.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 11,
+   "plan_ms": 68.8,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 3550.0,
+    "ot_cost": 1680.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 12,
+   "plan_ms": 119.9,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 4550.0,
+    "ot_cost": 1800.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 13,
+   "plan_ms": 81.4,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 3050.0,
+    "ot_cost": 2520.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 14,
+   "plan_ms": 80.9,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 2950.0,
+    "ot_cost": 2400.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 15,
+   "plan_ms": 55.3,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 1950.0,
+    "ot_cost": 1680.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 16,
+   "plan_ms": 46.2,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 1250.0,
+    "ot_cost": 1230.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 17,
+   "plan_ms": 37.2,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 600.0,
+    "ot_cost": 1200.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 18,
+   "plan_ms": 43.1,
+   "flags": 1,
+   "forecast": {
+    "late_cost": 1150.0,
+    "ot_cost": 1650.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 19,
+   "plan_ms": 48.1,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 650.0,
+    "ot_cost": 930.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 20,
+   "plan_ms": 54.2,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 1000.0,
+    "ot_cost": 990.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 14
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 21,
+   "plan_ms": 56.7,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 1200.0,
+    "ot_cost": 1980.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 14
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 22,
+   "plan_ms": 30.5,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 850.0,
+    "ot_cost": 1440.0,
+    "expedite_cost": 0.0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 23,
+   "plan_ms": 21.5,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 1650.0,
+    "ot_cost": 1440.0,
+    "expedite_cost": 0,
+    "ot_trials": 14
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 24,
+   "plan_ms": 15.1,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 2100.0,
+    "ot_cost": 1080.0,
+    "expedite_cost": 0,
+    "ot_trials": 13
+   },
+   "fallback": false,
+   "facts": 0
+  },
+  {
+   "day": 25,
+   "plan_ms": 9.0,
+   "flags": 0,
+   "forecast": {
+    "late_cost": 800.0,
+    "ot_cost": 0.0,
+    "expedite_cost": 0,
+    "ot_trials": 14
+   },
+   "fallback": false,
+   "facts": 0
+  }
+ ]
+}
